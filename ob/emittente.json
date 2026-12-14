@@ -1,0 +1,9 @@
+{
+  "@context": "https://w3id.org/openbadges/v2",
+  "type": "Issuer",
+  "id": "https://badge.caffer.it/ob/emittente.json",
+  "name": "CAFFER CLAUDIO",
+  "url": "https://badge.caffer.it",
+  "email": "formazione@caffer.it",
+  "description": "Formazione per il personale delle pubbliche amministrazioni su digitalizzazione, gestione documentale, protezione dei dati, anticorruzione e trasparenza."
+}

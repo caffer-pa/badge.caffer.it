@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifica di un badge · badge.caffer.it</title>
+<link rel="stylesheet" href="../stile.css">
+</head>
+<body>
+<header><div style="max-width:860px;margin:0 auto">
+<a class="sito" href="../">badge.caffer.it</a>
+<div class="sotto">Formazione per il personale della pubblica amministrazione</div>
+</div></header>
+<main>
+
+<h1>Verifica di un badge</h1>
+<div id="esito" class="esito info">Apri questa pagina dal link o dal codice QR presente nell'attestato o nell'email del badge.</div>
+<div id="dettagli" hidden>
+  <img id="img" class="badge-img" alt="">
+  <h2 id="titolo" style="margin-top:0"></h2>
+  <p class="meta" id="meta"></p>
+  <p id="descr"></p>
+  <p id="criteri" class="meta"></p>
+  <h2>Controlla a chi è intestato</h2>
+  <p>Per tutelare i dati personali il badge non riporta il nome del titolare, ma un'impronta cifrata della sua email.
+  Inserisci l'email del titolare per verificare che corrisponda.</p>
+  <form id="f"><input type="email" id="email" required placeholder="email del titolare" autocomplete="off">
+  <button class="bottone" type="submit">Verifica</button></form>
+  <div id="esito-email"></div>
+  <p class="meta" style="margin-top:2rem">Dati tecnici: <a id="json" href="#">assertion in formato JSON</a> (Open Badges 2.0, verifica <em>hosted</em>).</p>
+</div>
+<script>
+(async () => {
+  const esito = document.getElementById('esito');
+  const id = new URLSearchParams(location.search).get('id') || '';
+  if (!id) return;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) {
+    esito.className = 'esito ko'; esito.textContent = 'Codice del badge non valido.'; return;
+  }
+  const leggi = async (u) => { const r = await fetch(u, {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); return r.json(); };
+  const rel = (u) => new URL(u).pathname.replace(/^\//, '../');
+  let a, b, i;
+  try {
+    a = await leggi('../ob/a/' + id + '.json');
+    b = await leggi(rel(a.badge));
+    i = await leggi(rel(b.issuer));
+  } catch (err) {
+    esito.className = 'esito ko'; esito.textContent = 'Badge non trovato: questo codice non corrisponde a nessun badge rilasciato.'; return;
+  }
+  const data = new Date(a.issuedOn).toLocaleDateString('it-IT', {day: 'numeric', month: 'long', year: 'numeric'});
+  if (a.revoked) {
+    esito.className = 'esito ko';
+    esito.textContent = 'Badge REVOCATO' + (a.revocationReason ? ': ' + a.revocationReason : '.');
+  } else {
+    esito.className = 'esito ok';
+    esito.textContent = 'Badge valido, rilasciato da ' + i.name + ' il ' + data + '.';
+  }
+  document.getElementById('dettagli').hidden = false;
+  const img = document.getElementById('img'); img.src = rel(b.image); img.alt = 'Badge ' + b.name;
+  document.getElementById('titolo').textContent = b.name;
+  document.getElementById('meta').textContent = 'Rilasciato da ' + i.name + ' · ' + data;
+  document.getElementById('descr').textContent = b.description;
+  document.getElementById('criteri').textContent = 'Criteri: ' + ((b.criteria && b.criteria.narrative) || '');
+  document.getElementById('json').href = '../ob/a/' + id + '.json';
+  document.getElementById('f').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const em = document.getElementById('email').value.trim().toLowerCase();
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(em + (a.recipient.salt || '')));
+    const hex = Array.from(new Uint8Array(buf)).map(x => x.toString(16).padStart(2, '0')).join('');
+    const out = document.getElementById('esito-email');
+    const ok = ('sha256$' + hex) === a.recipient.identity;
+    out.className = 'esito ' + (ok ? 'ok' : 'ko');
+    out.textContent = ok ? 'L\'email corrisponde al titolare del badge.' : 'L\'email NON corrisponde al titolare del badge.';
+  });
+})();
+</script>
+
+</main>
+<footer>CAFFER CLAUDIO · <a href="mailto:formazione@caffer.it">formazione@caffer.it</a> ·
+I badge rilasciati seguono lo standard aperto <a href="https://www.imsglobal.org/spec/ob/v2p0/">Open Badges 2.0</a>.</footer>
+</body>
+</html>
