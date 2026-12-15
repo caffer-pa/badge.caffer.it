@@ -1,0 +1,19 @@
+{
+  "@context": "https://w3id.org/openbadges/v2",
+  "type": "BadgeClass",
+  "id": "https://badge.caffer.it/ob/badge/gestione-documentale-comune-di-castagnole-piemonte-2026.json",
+  "name": "Sistemi e flussi digitali documentali nella PA",
+  "description": "Il corso presenta il quadro normativo e operativo della gestione documentale digitale nella pubblica amministrazione: il documento informatico secondo il Codice dell'amministrazione digitale, le firme elettroniche previste dal Regolamento eIDAS, il ciclo di vita del documento dalla formazione alla conservazione e il piano di classificazione (titolario) dei Comuni. L'ultima giornata è dedicata all'applicazione pratica di questi principi, attraverso le funzioni del gestionale documentale in uso presso l'ente. Durata: 12 ore. Edizione per il Comune di Castagnole Piemonte, lezioni del 5, 12, 19 e 26 novembre 2026.",
+  "image": "https://badge.caffer.it/ob/badge/gestione-documentale-comune-di-castagnole-piemonte-2026.png",
+  "criteria": {
+    "id": "https://badge.caffer.it/corsi/gestione-documentale-comune-di-castagnole-piemonte-2026/",
+    "narrative": "Partecipazione al corso \"Sistemi e flussi digitali documentali nella PA\" (12 ore, in presenza) per il personale del Comune di Castagnole Piemonte e superamento del test di valutazione finale con almeno 7 risposte esatte su 10."
+  },
+  "issuer": "https://badge.caffer.it/ob/emittente.json",
+  "tags": [
+    "documento informatico",
+    "firme elettroniche",
+    "gestione documentale",
+    "conservazione digitale"
+  ]
+}
