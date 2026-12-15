@@ -1,0 +1,16 @@
+{
+  "@context": "https://w3id.org/openbadges/v2",
+  "type": "Assertion",
+  "id": "https://badge.caffer.it/ob/a/09099e1a-c626-4947-bd03-2d77c364dbfd.json",
+  "recipient": {
+    "type": "email",
+    "hashed": true,
+    "salt": "711b0515e641268c",
+    "identity": "sha256$5cf10a77c373c1090e377dff20856cf8391733780ccd0bcb679bd91682d30d22"
+  },
+  "badge": "https://badge.caffer.it/ob/badge/prova-2026.json",
+  "verification": {
+    "type": "hosted"
+  },
+  "issuedOn": "2026-12-15T14:56:34+01:00"
+}
